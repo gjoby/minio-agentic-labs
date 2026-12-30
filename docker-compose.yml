@@ -1,0 +1,31 @@
+# ONE image for the whole repo: MinIO, loopback-only.
+#   cp .env.example .env   # set your own password, chmod 600 .env
+#   docker compose up -d
+#   Console: http://127.0.0.1:9001   S3 API: http://127.0.0.1:9000
+#
+# Image: MinIO Inc. deleted the official minio/minio community images from
+# Docker Hub (Sept 2026; confirmed gone Dec 25, 2026) and Quay needs a login.
+# The default is the maintained community rebuild pgsty/minio, pinned to a
+# release so a rebuild can't change behaviour under you. For AIStor, set
+# MINIO_IMAGE and LABS_BACKEND=aistor in .env and read docs/AISTOR.md.
+# Full Mac -> Hetzner -> GitHub steps: HETZNER-GITHUB.md
+services:
+  minio:
+    image: ${MINIO_IMAGE:-pgsty/minio:RELEASE.2026-08-04T00-00-00Z}
+    command: server /data --console-address ":9001"
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:9000/minio/health/live || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+volumes:
+  minio-data:

@@ -1,0 +1,6 @@
+# Optional labs: 04B (real Apache Iceberg), 20 (Parquet index, DuckDB),
+# 15 (official MCP SDK interop check)
+-r requirements.txt
+pyiceberg[sql-sqlite,pyarrow]>=0.9
+duckdb>=1.1
+mcp>=1.2

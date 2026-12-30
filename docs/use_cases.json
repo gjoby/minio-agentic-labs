@@ -1,0 +1,36 @@
+{
+  "covered": [
+    {"use_case": "Agent memory and state that outlive the process", "who": "Teams building support, claims or dispute agents",
+     "labs": ["01", "05", "06", "07", "08", "11", "12"], "coverage": "Strong: pointers in harness state, workspace and lifetime memory, closed notes only, recall keys, measured warm start."},
+    {"use_case": "Replayable, undoable agent actions", "who": "Operations and risk teams",
+     "labs": ["00", "03", "07", "10"], "coverage": "Strong: version replay, delete-marker undo, rollback by copy, version-at-clock reads, hashed handoff."},
+    {"use_case": "Lakehouse tables agents can query", "who": "Data platform teams on Iceberg, Trino, Spark or Dremio",
+     "labs": ["04", "04B", "13"], "coverage": "Partial: real Iceberg with a SQL catalog and measured compaction; not the AIStor Tables REST catalog."},
+    {"use_case": "Event-driven agent pipelines", "who": "Document intake: claims, KYC onboarding, invoices",
+     "labs": ["16", "03"], "coverage": "Real MinIO notifications, version-exact reads, once-per-version claims; durable targets (Kafka, webhook with queue directory) described, not run."},
+    {"use_case": "Compliance-grade audit trail of agent actions", "who": "Banks, payments, healthcare, anyone under SEC 17a-4 style retention",
+     "labs": ["17"], "coverage": "Strong: Object Lock governance and compliance, legal hold, hash chain over pinned versions."},
+    {"use_case": "Many agents on one queue without a coordination database", "who": "Agent platform teams running worker fleets",
+     "labs": ["18", "04"], "coverage": "Strong: forced race shows the lost update, If-Match and If-None-Match fix it, leases with takeover."},
+    {"use_case": "Least privilege and prompt-injection blast radius", "who": "Security teams and CISOs",
+     "labs": ["19", "05", "06", "02"], "coverage": "Strong: STS session policies enforced by MinIO on a 12-cell matrix; OpenID or LDAP identities not shown."},
+    {"use_case": "RAG knowledge base with auditable citations", "who": "Support, legal and internal knowledge assistants",
+     "labs": ["20"], "coverage": "Partial: Parquet index in MinIO, versioned citations, access filter, incremental re-index; hashing embeddings and brute-force search."},
+    {"use_case": "Model and dataset registry", "who": "ML platform and MLOps teams",
+     "labs": ["21"], "coverage": "Partial: multipart with SHA-256 checksums, model cards with lineage, CAS aliases, digest-checked loads; AIHub's Hugging Face API not shown."},
+    {"use_case": "Sharing exact evidence with outside reviewers", "who": "Auditors, partners, regulators",
+     "labs": ["07B", "00"], "coverage": "Object level with SigV4 presigned links; table sharing (OpenSharing, Delta Sharing) not shown."},
+    {"use_case": "One tool layer for any model", "who": "Teams choosing agent frameworks and models",
+     "labs": ["15", "14", "09", "10"], "coverage": "Good: MCP server with guardrails inside the tools, interop with the official MCP SDK; AIStor's own MCP server not used."},
+    {"use_case": "Cost and performance hygiene", "who": "FinOps and data platform teams",
+     "labs": ["13", "21", "08"], "coverage": "Partial: request tax measured, ranged parallel reads; no warp benchmark or multi-node numbers."}
+  ],
+  "gaps": [
+    {"use_case": "Replication and disaster recovery", "why": "Site and bucket replication need two deployments and are not in AIStor Free. Two community containers on one host could show it; this is the most-asked field topic missing."},
+    {"use_case": "Encryption at rest with a KMS", "why": "SSE-KMS needs KES or AIStor's key manager; AIStor Free refuses encryption calls. Worth a lab with KES on community MinIO."},
+    {"use_case": "Tiering and lifecycle transitions", "why": "Transitions to a cheaper tier are a paid AIStor feature; Lab 03 only configures expiry."},
+    {"use_case": "AIStor Tables, Memory, PromptObject, AIHub", "why": "AIStor-only features. The Hello Tables lab covers Tables separately; the rest need a license or trial."},
+    {"use_case": "Scale-out and Kubernetes", "why": "Every lab is single node. Erasure coding, healing, the Kubernetes operator and warp throughput are interview topics to prepare without a lab."},
+    {"use_case": "Observability", "why": "Prometheus metrics and audit-log webhooks run on community MinIO and would make a short lab."}
+  ]
+}

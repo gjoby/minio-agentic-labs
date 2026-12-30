@@ -1,0 +1,5 @@
+boto3>=1.35          # conditional writes (IfMatch / IfNoneMatch) need 1.35+
+minio>=7.2           # official MinIO SDK: bucket notifications (Lab 16)
+# tests and --moto runs (an S3 API stand-in, so no MinIO server is needed):
+pytest>=8
+moto[s3,server]>=5

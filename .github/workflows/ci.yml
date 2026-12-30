@@ -1,0 +1,54 @@
+name: labs
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  MINIO_IMAGE: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+
+jobs:
+  moto:
+    name: tests on moto (S3 stand-in)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-extras.txt
+      - run: python3 run_all.py --list
+      - run: python3 -m pytest tests -q
+
+  minio:
+    name: every lab on a real MinIO server
+    runs-on: ubuntu-latest
+    env:
+      MINIO_ENDPOINT: http://127.0.0.1:9000
+      MINIO_ACCESS_KEY: ci-admin
+      MINIO_SECRET_KEY: ci-only-password-not-a-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: start MinIO
+        run: |
+          docker run -d --name minio -p 127.0.0.1:9000:9000 \
+            -e MINIO_ROOT_USER=$MINIO_ACCESS_KEY -e MINIO_ROOT_PASSWORD=$MINIO_SECRET_KEY \
+            $MINIO_IMAGE server /data
+          for i in $(seq 1 30); do curl -sf $MINIO_ENDPOINT/minio/health/live && break; sleep 1; done
+      - run: pip install -r requirements-extras.txt
+      - run: python3 run_all.py --json results.json
+      - run: LABS_LIVE=1 python3 -m pytest tests -q
+      - run: python3 tools/build_guide.py results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-and-guide
+          path: |
+            results.json
+            index.html
