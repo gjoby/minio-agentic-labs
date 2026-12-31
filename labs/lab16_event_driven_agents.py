@@ -32,13 +32,15 @@ META = {
                "and later overwrites can't make it process the wrong thing or the same thing twice.",
     "steps": [
         "Open a notification stream on lab16/inbox/ for *.md creates and removes.",
+        "Write probe objects until one comes back as an event, so the stream is known to be live.",
         "Upload three evidence notes and one .tmp scratch file.",
         "Receive one event per .md upload, each carrying a key and a version ID; the .tmp file is filtered.",
         "Overwrite one note after its event: the agent still reads the version the event named.",
         "Deliver an event twice: a create-only claim object (If-None-Match) makes the second a no-op.",
         "Delete a note: the stream reports the delete marker, so the agent can retract its finding.",
     ],
-    "scope": "ListenBucketNotification is MinIO-specific and in-memory: if the agent is down it misses "
+    "scope": "The lab waits for a probe event instead of a fixed sleep (v3.1), so a slow server can't make "
+             "it miss events. ListenBucketNotification is MinIO-specific and in-memory: if the agent is down it misses "
              "events. Durable delivery needs a configured target with a queue directory. On moto the "
              "stream checks are skipped and only the idempotent processor runs.",
     "say": "I wire agents to bucket notifications instead of polling: every event names an exact version, "
@@ -87,6 +89,29 @@ def process(s3, bucket, event):
     return "processed"
 
 
+PROBE = INBOX + "_ready/"
+
+
+def is_probe(record):
+    return record["key"].startswith(PROBE)
+
+
+def wait_until_listening(s3, bucket, lst, timeout=15.0, every=0.25):
+    """v3.1: instead of sleeping a fixed time, write small probe objects until the
+    stream returns one. Returns (ready, probes_written). A slow server just takes
+    more probes; it can't make the lab miss the real events."""
+    deadline, n = time.time() + timeout, 0
+    while time.time() < deadline and lst.error is None:
+        put_text(s3, f"{PROBE}probe-{n}.md", "readiness probe", bucket=bucket)
+        n += 1
+        end = time.time() + every
+        while time.time() < end:
+            if any(is_probe(r) for r in lst.records):
+                return True, n
+            time.sleep(0.02)
+    return False, n
+
+
 class Listener(threading.Thread):
     """Collects records from MinIO's notification stream in the background."""
 
@@ -129,9 +154,13 @@ def run(s3, bucket=BUCKET):
 
     p.step("open the stream, then write")
     want = 5          # 3 creates + 1 overwrite + 1 delete marker
-    lst = Listener(bucket, ["s3:ObjectCreated:*", "s3:ObjectRemoved:*"], lambda r: len(r) >= want)
+    lst = Listener(bucket, ["s3:ObjectCreated:*", "s3:ObjectRemoved:*"],
+                   lambda r: sum(1 for x in r if not is_probe(x)) >= want)
     lst.start()
-    time.sleep(1.5)                                  # let the server register the listener
+    ready, probes = wait_until_listening(s3, bucket, lst)
+    p.check("the stream is confirmed live before any evidence is written (a probe event came back)",
+            ready, f"{probes} probe write(s)" + (f", listener error {lst.error}" if lst.error else ""))
+    lst.records[:] = [r for r in lst.records if not is_probe(r)]
     t0 = time.time()
     versions = {}
     for name, body in [("auth.md", "one authorization at 10:00"),

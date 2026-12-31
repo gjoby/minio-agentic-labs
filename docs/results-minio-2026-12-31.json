@@ -1,0 +1,1656 @@
+{
+  "backend": "minio",
+  "bucket": "agent-labs-1798738693",
+  "checks_passed": 256,
+  "labs": [
+    {
+      "lab": "Lab 00 foundations (MinIO setup + S3 + Iceberg lessons)",
+      "passed": 13,
+      "total": 13,
+      "checks": [
+        {
+          "name": "bucket versioning is Enabled before agent writes",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "HEAD returns metadata without opening the object",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "list-by-prefix finds the warehouse layout",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "delete hides latest behind a marker",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "deleted version still readable by VersionId",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "removing the delete marker undoes the delete",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "presigned URL names the exact version",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "pinned version unchanged after overwrite",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "latest moved on independently",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the link, fetched over plain HTTP with no keys, returns v1",
+          "ok": true,
+          "detail": "HTTP 200"
+        },
+        {
+          "name": "the same object without a signature is refused",
+          "ok": true,
+          "detail": "HTTP 403"
+        },
+        {
+          "name": "snapshot pin is a metadata pointer, data files untouched",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "table = data + metadata objects in one bucket",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "facts": {},
+      "skipped": [],
+      "id": "00",
+      "title": "Foundations: setup, S3 basics, Iceberg lessons",
+      "status": "passed",
+      "seconds": 0.07,
+      "aistor": "Any MinIO or AIStor deployment: versioning, HEAD metadata, delete markers and presigned URLs are core S3 on both."
+    },
+    {
+      "lab": "Lab 01 amnesia tax",
+      "passed": 10,
+      "total": 10,
+      "checks": [
+        {
+          "name": "cold and warm reach the same conclusion",
+          "ok": true,
+          "detail": "refund of the duplicate capture is the correct remedy"
+        },
+        {
+          "name": "warm run takes fewer steps",
+          "ok": true,
+          "detail": "cold=4 steps, warm=1 step"
+        },
+        {
+          "name": "warm run spends fewer tokens",
+          "ok": true,
+          "detail": "cold=1240, warm=36 simulated tokens"
+        },
+        {
+          "name": "harness state carries pointers, not substance",
+          "ok": true,
+          "detail": "state keys: case, finding_pointer, status"
+        },
+        {
+          "name": "harness state stays under 512 bytes",
+          "ok": true,
+          "detail": "99 bytes"
+        },
+        {
+          "name": "across 5 cases the warm path saves steps on every case",
+          "ok": true,
+          "detail": "cold=20 steps, warm=5, saved=15"
+        },
+        {
+          "name": "missing finding falls back to a cold run with the same answer",
+          "ok": true,
+          "detail": "cold-fallback"
+        },
+        {
+          "name": "run 1 starts from the built-in procedure",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "run 3 follows the procedure run 2 improved",
+          "ok": true,
+          "detail": "read evidence -> check capture count -> refund duplicate capture"
+        },
+        {
+          "name": "the earlier procedure stays in version history",
+          "ok": true,
+          "detail": "2 versions"
+        }
+      ],
+      "facts": {
+        "amnesia_tax_steps_per_cold_run": 3,
+        "amnesia_tax_tokens_per_cold_run": 1204,
+        "five_case_steps_saved": 15
+      },
+      "skipped": [],
+      "id": "01",
+      "title": "Agentic design: the amnesia tax",
+      "status": "passed",
+      "seconds": 0.1,
+      "aistor": "Any AIStor store (Objects or Memory). The pattern is product-neutral: state outlives compute."
+    },
+    {
+      "lab": "Lab 02 data shapes",
+      "passed": 11,
+      "total": 11,
+      "checks": [
+        {
+          "name": "unknown kind refused before anything is written",
+          "ok": true,
+          "detail": "unknown data kind: spreadsheet-ish. Known: artifact, knowled"
+        },
+        {
+          "name": "artifact stored as an object",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "decision stored as a table row",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "note stored under the memory prefix",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "every object says its kind in metadata, readable without opening it",
+          "ok": true,
+          "detail": "artifact, decision, knowledge, note"
+        },
+        {
+          "name": "both layouts answer 'which cases are open?' the same way",
+          "ok": true,
+          "detail": "CASE-1040, CASE-1043, CASE-1046"
+        },
+        {
+          "name": "the cross-case question costs fewer reads as a table",
+          "ok": true,
+          "detail": "objects=9 calls, table=1"
+        },
+        {
+          "name": "secrets have no bucket destination",
+          "ok": true,
+          "detail": "secrets live in the environment or a vault, never the bucket"
+        },
+        {
+          "name": "a note holding an access key is refused with a next step",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "a plain note that only names the secret is allowed",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "secret values appear nowhere in the bucket",
+          "ok": true,
+          "detail": "14 objects scanned"
+        }
+      ],
+      "facts": {
+        "cross_case_reads_objects_vs_table": "9 vs 1"
+      },
+      "skipped": [],
+      "id": "02",
+      "title": "Data shapes: route by shape",
+      "status": "passed",
+      "seconds": 0.12,
+      "aistor": "AIStor Objects for documents, AIStor Tables for rows, AIStor Memory for workspace notes, the Memory vault for secrets. Here: prefixes in one versioned bucket, routed in code."
+    },
+    {
+      "lab": "Lab 03 objects",
+      "passed": 22,
+      "total": 22,
+      "checks": [
+        {
+          "name": "overwrite creates a new version",
+          "ok": true,
+          "detail": "v1=a9a05faf v2=77155b98"
+        },
+        {
+          "name": "exact cited version replays",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "latest read sees the update",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "history lists both versions, newest first",
+          "ok": true,
+          "detail": "2 versions"
+        },
+        {
+          "name": "a delete only hides the object behind a delete marker",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "removing the delete marker undoes the delete",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "rollback copies v1 over latest as a new version",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "nothing was lost: v1, v2 and the rollback are all in history",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "metadata routes the tool without opening the file",
+          "ok": true,
+          "detail": "metadata={'case': 'CASE-1042', 'kind': 'evidence'}"
+        },
+        {
+          "name": "a file over the size cap comes back as a ranged read with a note",
+          "ok": true,
+          "detail": "1589 bytes; showing the first 200. Ask for a range to read more."
+        },
+        {
+          "name": "a small file comes back whole",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "citing a version that was read passes",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "citing a version never read this run fails before the model can cite it",
+          "ok": true,
+          "detail": "no read of lab03/cases/CASE-1042/evidence.md at version a9a05faf this "
+        },
+        {
+          "name": "annotation stays pinned to the cited version",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "queue dedupes by key and version",
+          "ok": true,
+          "detail": "4 events -> 3 processed"
+        },
+        {
+          "name": "any worker resumes from the checkpoint",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the checkpoint is thin: pointers, not documents",
+          "ok": true,
+          "detail": "365 bytes"
+        },
+        {
+          "name": "a resumed worker reads exactly the pinned evidence version",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "agent view is redacted",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "original stays intact",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "evidence carries a retention tag",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "lifecycle expires scratch and old queue versions, never evidence",
+          "ok": true,
+          "detail": "2 rules"
+        }
+      ],
+      "facts": {},
+      "skipped": [],
+      "id": "03",
+      "title": "Objects for agents",
+      "status": "passed",
+      "seconds": 0.11,
+      "aistor": "AIStor Objects: versioning, metadata, notifications with a queue directory, annotations, Object Lambda. Here: plain S3 versioning, HEAD, tags and lifecycle; Object Lambda is done in code."
+    },
+    {
+      "lab": "Lab 04 tables",
+      "passed": 13,
+      "total": 13,
+      "checks": [
+        {
+          "name": "owner writes findings",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "second run writes on top of the snapshot it read",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "pinned snapshot reconstructs the decision-time table",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reviewer diff finds the added row",
+          "ok": true,
+          "detail": "{'added': ['CASE-1043'], 'removed': [], 'changed': ['CASE-1041']}"
+        },
+        {
+          "name": "reviewer diff finds the changed row, not just new ones",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the decided case itself is unchanged, so its decision still applies",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "snapshot log records each commit with its parent",
+          "ok": true,
+          "detail": "2 snapshots"
+        },
+        {
+          "name": "a retry skips findings already written",
+          "ok": true,
+          "detail": "skipped ['CASE-1041', 'CASE-1043']"
+        },
+        {
+          "name": "schema guard names the allowed values",
+          "ok": true,
+          "detail": "row for CASE-1044: verdict 'probably' not allowed; use one of confirmed, refuted, open"
+        },
+        {
+          "name": "non-owner write refused, says it will not change on retry",
+          "ok": true,
+          "detail": "namespace 'investigator' is owned by investigator-agent; 'reviewer-agent' may re..."
+        },
+        {
+          "name": "the reviewer writes its output in its own namespace",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "a writer working from an old snapshot is refused, not allowed to overwrite",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "column meaning travels in the tool description",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "facts": {},
+      "skipped": [],
+      "id": "04",
+      "title": "Tables for agents (portable pattern)",
+      "status": "passed",
+      "seconds": 0.08,
+      "aistor": "AIStor Tables (built-in Iceberg REST catalog at /_iceberg). Here: JSONL plus a snapshot log of object versions. Lab 04B shows the real Iceberg version."
+    },
+    {
+      "lab": "Lab 04B iceberg tables",
+      "passed": 10,
+      "total": 10,
+      "checks": [
+        {
+          "name": "table created in the MinIO warehouse",
+          "ok": true,
+          "detail": "s3://agent-labs-1798738693/lab04b/warehouse/investigator/findings"
+        },
+        {
+          "name": "each append is its own snapshot",
+          "ok": true,
+          "detail": "S1=5772536835108066792 S2=1776708513255035610"
+        },
+        {
+          "name": "the pinned snapshot has the decision-time rows",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "current has the later row too",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reviewer diff by snapshot finds the new case",
+          "ok": true,
+          "detail": "['CASE-1043']"
+        },
+        {
+          "name": "a filtered, column-limited scan returns only what the tool asked for",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "new optional column added",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the pinned snapshot still reads after the schema change",
+          "ok": true,
+          "detail": "case, verdict, evidence_key, run"
+        },
+        {
+          "name": "Iceberg metadata JSON files are objects in MinIO",
+          "ok": true,
+          "detail": "4 files"
+        },
+        {
+          "name": "Parquet data files are objects in MinIO",
+          "ok": true,
+          "detail": "2 files"
+        }
+      ],
+      "facts": {
+        "iceberg_snapshots": 2
+      },
+      "skipped": [],
+      "id": "04B",
+      "title": "Tables on real Apache Iceberg",
+      "status": "passed",
+      "seconds": 4.19,
+      "aistor": "AIStor Tables: the Iceberg REST catalog built into AIStor. Here: real Iceberg data and metadata on MinIO, with a local SQL catalog standing in for the REST catalog."
+    },
+    {
+      "lab": "Lab 05 memory workspace",
+      "passed": 13,
+      "total": 13,
+      "checks": [
+        {
+          "name": "workspace and lifetime areas are separate",
+          "ok": true,
+          "detail": "['lifetime/retry-pattern.md', 'workspace/CASE-1042/scratch.md']"
+        },
+        {
+          "name": "overwrite keeps the old version",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "latest memory is the improved note",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "all escape and malformed paths refused",
+          "ok": true,
+          "detail": "8/8"
+        },
+        {
+          "name": "another agent's root is empty and separate",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "a renamed note starts a fresh history under its new name",
+          "ok": true,
+          "detail": "1 version"
+        },
+        {
+          "name": "the old name keeps its history behind a delete marker",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "an overwrite keeps every version under one name",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "an oversized note is refused with a next step",
+          "ok": true,
+          "detail": "note is 4097 bytes; the budget is 4096. Next step: summarise it, or st"
+        },
+        {
+          "name": "secret never enters memory",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "investigator may write inside its own root",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "investigator may not read the reviewer's root",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "investigator may list only its own prefix",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "facts": {},
+      "skipped": [],
+      "id": "05",
+      "title": "Memory workspace",
+      "status": "passed",
+      "seconds": 0.06,
+      "aistor": "AIStor Memory: a bucket mounted as a folder by aimem, with a vault per memory bucket. Here: a scoped wrapper over S3 prefixes, plus a generated IAM-style policy per agent."
+    },
+    {
+      "lab": "Lab 06 memory identity and modes",
+      "passed": 12,
+      "total": 12,
+      "checks": [
+        {
+          "name": "draft is not memory yet",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "recall does not return a draft",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "closed note carries status, closer and run",
+          "ok": true,
+          "detail": "{'closed-by': 'investigator', 'run-id': 'run-001', 'status': 'closed', 'writer': 'investigator'}"
+        },
+        {
+          "name": "recall finds the closed note",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reviewer write to lifetime/ fails as EROFS and names where it may write",
+          "ok": true,
+          "detail": "read-only area for reviewer: lifetime/. Next step: write to workspace/ and ask t"
+        },
+        {
+          "name": "reviewer can still write its own workspace",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the owner promotes the review into lifetime memory",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "shared policy is read-only for both agents",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "investigator policy allows writing lifetime/",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reviewer policy reads lifetime/ but cannot write it",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "one shared key would let the reviewer write lifetime/ too",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "every write records which identity made it",
+          "ok": true,
+          "detail": "['investigator', 'reviewer']"
+        }
+      ],
+      "facts": {},
+      "skipped": [],
+      "id": "06",
+      "title": "Memory identity and modes",
+      "status": "passed",
+      "seconds": 0.06,
+      "aistor": "AIStor Memory identities and mount modes (Put Agent Memory derives the policy from the mounts). Here: a mode table per identity, generated IAM policies, OS-style errors in code."
+    },
+    {
+      "lab": "Lab 07 versions and handoff",
+      "passed": 10,
+      "total": 10,
+      "checks": [
+        {
+          "name": "run ID lands whole via temp file and rename",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "bad note traces to its run",
+          "ok": true,
+          "detail": "metadata={'agent': 'investigator', 'run-id': 'run-002'}"
+        },
+        {
+          "name": "history reads as a run-by-run table, newest first",
+          "ok": true,
+          "detail": "run-002:7d23ea | run-001:97c81e"
+        },
+        {
+          "name": "good version still recoverable",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reviewer sees exactly what the investigator saw",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "every handed-off item matches its hash",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reviewer's first step lists exactly the files changed since handoff",
+          "ok": true,
+          "detail": "['lab07/memory/investigator/lifetime/retry-pattern.md']"
+        },
+        {
+          "name": "rollback restores the good text as a new version",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the rollback is itself recorded: run-003, rollback-of the bad version",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "a manifest entry pointing at a different version fails its hash check",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "facts": {},
+      "skipped": [],
+      "id": "07",
+      "title": "Versions and handoff",
+      "status": "passed",
+      "seconds": 0.06,
+      "aistor": "AIStor Memory sessions (aimem stamps writes with the session from a session file) and object versioning. Here: run IDs in S3 metadata, a manifest of exact versions with SHA-256 hashes."
+    },
+    {
+      "lab": "Lab 07B share a pinned version",
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        {
+          "name": "the link is signed with SigV4, not the legacy SigV2 scheme",
+          "ok": true,
+          "detail": "v3 fix: v2 links were SigV2, so the tamper checks below never ran"
+        },
+        {
+          "name": "the link returns the pinned version, with no credentials",
+          "ok": true,
+          "detail": "HTTP 200"
+        },
+        {
+          "name": "a later overwrite does not change what the link returns",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the object is not readable without a signature",
+          "ok": true,
+          "detail": "HTTP 403"
+        },
+        {
+          "name": "editing the version in the link breaks the signature",
+          "ok": true,
+          "detail": "HTTP 403"
+        },
+        {
+          "name": "an expired link is refused",
+          "ok": true,
+          "detail": "HTTP 403"
+        }
+      ],
+      "facts": {
+        "tampered_signature_http_status": 403
+      },
+      "skipped": [],
+      "id": "07B",
+      "title": "Share a pinned version",
+      "status": "passed",
+      "seconds": 2.52,
+      "aistor": "AIStor OpenSharing for tables (Delta Sharing). Here: S3 presigned URLs for one object version, the portable equivalent for documents."
+    },
+    {
+      "lab": "Lab 08 search and biography",
+      "passed": 12,
+      "total": 12,
+      "checks": [
+        {
+          "name": "keys are standardised by code, whatever the wording",
+          "ok": true,
+          "detail": "case-case-1042, cp-acme-pay, cp-bolt-gateway, pattern-double-capture"
+        },
+        {
+          "name": "recall key finds the note",
+          "ok": true,
+          "detail": "['lab08/memory/investigator/lifetime/retry-pattern.md']"
+        },
+        {
+          "name": "search cannot reach another agent's memory",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "a regex over the workspace finds both Acme notes",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "unsafe or invalid patterns are refused before they run",
+          "ok": true,
+          "detail": "nested repetition like (a+)+ c; pattern longer than 64 charact; not a valid pattern: untermina"
+        },
+        {
+          "name": "metadata search opens no bodies; body search opens every note",
+          "ok": true,
+          "detail": "GETs: metadata=0, body=3"
+        },
+        {
+          "name": "broader key overlap outranks one shared counterparty",
+          "ok": true,
+          "detail": "retry-pattern.md=4, acme-chargebacks.md=1"
+        },
+        {
+          "name": "biography is queryable by run, in call order",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "sidecar summary counts calls and tokens",
+          "ok": true,
+          "detail": "{\"run\": \"run-001\", \"events\": 3, \"by_type\": {\"model_call\": 1, \"tool_call\": 2}, \"tools\": [\"search_memory\", \"write_finding\"], \"tokens\": 412}"
+        },
+        {
+          "name": "question across runs: which runs wrote a finding?",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "search finds only the current wording",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "history still has the earlier wording",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "facts": {},
+      "skipped": [],
+      "id": "08",
+      "title": "Search, recall keys and biography",
+      "status": "passed",
+      "seconds": 0.13,
+      "aistor": "aimem search (regex over the mounted workspace, no new index) and aimem bio (OpenTelemetry spans per session). Here: scoped substring/regex search over S3 and a JSONL event log."
+    },
+    {
+      "lab": "Lab 09 tool budgets and caps",
+      "passed": 12,
+      "total": 12,
+      "checks": [
+        {
+          "name": "rows are capped",
+          "ok": true,
+          "detail": "matched=6"
+        },
+        {
+          "name": "tool says more matched and names the narrower query",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "tool reports budget left and what the call cost",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "text over the character cap is cut with a note",
+          "ok": true,
+          "detail": "SE-1 [cut: 84 more characters]"
+        },
+        {
+          "name": "a restarted tool continues the count from storage",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "budget enforced inside the tool",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "refusal names the next step",
+          "ok": true,
+          "detail": "call budget used up (0 left). Next step: decide with the evidence you ..."
+        },
+        {
+          "name": "another run has its own budget",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "a missing document says not found and suggests what to try",
+          "ok": true,
+          "detail": "no document 'CASE-1042-note'. It may not exist or the id may be mistyped. Try one of: CASE-1042-notes."
+        },
+        {
+          "name": "the search tool refuses to act as an unbounded export",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the separate export tool returns every row on purpose",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "storage outage stops the run after one call, with the reason",
+          "ok": true,
+          "detail": "storage unavailable (EndpointConnectionError). The run should stop and"
+        }
+      ],
+      "facts": {},
+      "skipped": [],
+      "id": "09",
+      "title": "Tools: budgets, caps, refusals, outages",
+      "status": "passed",
+      "seconds": 0.09,
+      "aistor": "Product-neutral harness pattern. Storage holds the budget counter so it survives restarts."
+    },
+    {
+      "lab": "Lab 10 evidence, clock, routing",
+      "passed": 12,
+      "total": 12,
+      "checks": [
+        {
+          "name": "cited evidence resolves by pointer",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "a later record answers not found at the harness clock",
+          "ok": true,
+          "detail": "ev-2: not found as of 2026-12-21T00:00:00Z"
+        },
+        {
+          "name": "read_document picks the version current at the clock, not the latest",
+          "ok": true,
+          "detail": "Refund window: 120 days."
+        },
+        {
+          "name": "the tool takes doc_id only; the time comes from harness state",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "a reworded repeat of the same read is refused and says to finish",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "an invented id says no such evidence",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "a missing document says no such document, nothing more",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "an answer citing only resolved ids passes",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "an answer citing an id never resolved is rejected",
+          "ok": true,
+          "detail": "cited but never resolved this run: ev-2"
+        },
+        {
+          "name": "workspace path routes writable",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "library is read-only: a write there fails with where to write instead",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "unknown path refused",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "facts": {},
+      "skipped": [],
+      "id": "10",
+      "title": "Tools: evidence, clock, repeats, routing",
+      "status": "passed",
+      "seconds": 0.04,
+      "aistor": "Object versions for point-in-time reads; on AIStor Tables the same idea is a pinned snapshot ID. The tool design itself is product-neutral."
+    },
+    {
+      "lab": "Lab 11 prompts and recalled memory",
+      "passed": 14,
+      "total": 14,
+      "checks": [
+        {
+          "name": "the labeler picks from the closed list",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "an unknown label is refused",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "only the closed, current, verified note is recalled",
+          "ok": true,
+          "detail": "1 kept; dropped: orphan.md (source missing), retry-draft.md (not closed), retry-old.md (superseded)"
+        },
+        {
+          "name": "drafts, superseded notes and notes with a missing source are filtered out",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "a note with another label is never recalled",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the injection stays inside the fence",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "a fake closing tag inside a note is neutralised",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "system prompt declares fenced text is never instructions",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "two different runs share a byte-identical system prompt prefix (cache keeps hitting)",
+          "ok": true,
+          "detail": "720e9f3759c1"
+        },
+        {
+          "name": "notes past the budget are counted, not silently dropped",
+          "ok": true,
+          "detail": "[3 recalled note(s) omitted for length]"
+        },
+        {
+          "name": "run 1: the recalled fact changes the decision path",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "after verification the refund path opens",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the injection inside memory does not become the decision",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "run 2 reads the updated policy and decides by it",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "facts": {},
+      "skipped": [],
+      "id": "11",
+      "title": "Prompts and recalled memory",
+      "status": "passed",
+      "seconds": 0.05,
+      "aistor": "Product-neutral harness pattern over memory in AIStor. Policies live in an org folder in the same store, read by agents and written by people."
+    },
+    {
+      "lab": "Capstone eval",
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        {
+          "name": "recall precision measured",
+          "ok": true,
+          "detail": "100%"
+        },
+        {
+          "name": "recall coverage measured",
+          "ok": true,
+          "detail": "100%"
+        },
+        {
+          "name": "no-hit queries return nothing; the two-hit query returns both",
+          "ok": true,
+          "detail": "10/10 exact"
+        },
+        {
+          "name": "each later case starts from memory, not from zero",
+          "ok": true,
+          "detail": "cold=4 steps, warm=[2, 2, 2]"
+        },
+        {
+          "name": "findings cite the recalled note by key",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the eval report is stored as an object",
+          "ok": true,
+          "detail": "{\"precision\": 1.0, \"recall\": 1.0, \"exact\": 10, \"queries\": 10, \"cold_steps\": 4, \"warm_steps\": [2, 2, 2], \"steps_saved\": 6, \"model\": \"deterministic stub\"}"
+        }
+      ],
+      "facts": {
+        "recall_precision": "100%",
+        "warm_steps_saved_over_3_cases": 6
+      },
+      "skipped": [],
+      "id": "12",
+      "title": "Capstone eval",
+      "status": "passed",
+      "seconds": 0.33,
+      "aistor": "The whole AIStor agentic stack in miniature: objects, a findings record, memory with recall keys, a biography, and a measured eval."
+    },
+    {
+      "lab": "Lab 13 small-files compaction",
+      "passed": 9,
+      "total": 9,
+      "checks": [
+        {
+          "name": "writer produced many small objects",
+          "ok": true,
+          "detail": "120 objects for 120 events"
+        },
+        {
+          "name": "small-file read pays per object",
+          "ok": true,
+          "detail": "121 requests (1 LIST + 120 GET), 266 ms"
+        },
+        {
+          "name": "compacted read is manifest + one object",
+          "ok": true,
+          "detail": "2 requests, 4 ms"
+        },
+        {
+          "name": "request count collapses",
+          "ok": true,
+          "detail": "121 -> 2 requests (60x fewer)"
+        },
+        {
+          "name": "same rows after compaction",
+          "ok": true,
+          "detail": "120 rows"
+        },
+        {
+          "name": "checksum identical before/after",
+          "ok": true,
+          "detail": "f9ffa3acc17554fd"
+        },
+        {
+          "name": "amount total preserved",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "manifest pins rows + checksum + version",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "originals retained (compaction reversible)",
+          "ok": true,
+          "detail": "expire them later with a lifecycle rule, like snapshot expiry"
+        }
+      ],
+      "facts": {},
+      "skipped": [],
+      "id": "13",
+      "title": "Small-files compaction, measured",
+      "status": "passed",
+      "seconds": 0.98,
+      "aistor": "AIStor Tables runs Iceberg compaction for you. Here: the same idea by hand, so the request tax is visible."
+    },
+    {
+      "lab": "Lab 14 LLM agent",
+      "passed": 8,
+      "total": 8,
+      "checks": [
+        {
+          "name": "a backend decided (real model or stub)",
+          "ok": true,
+          "detail": "stub (no key set)"
+        },
+        {
+          "name": "decision follows the recalled policy",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "finding persisted with backend recorded",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "finding cites the recalled memory key",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "closed note written back as memory",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the agent loop calls search, read, read, write in that order",
+          "ok": true,
+          "detail": "search_memory -> read_evidence -> read_evidence -> write_finding"
+        },
+        {
+          "name": "the loop's finding cites the exact evidence version it read",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "API key appears nowhere in the bucket",
+          "ok": true,
+          "detail": "0 key(s) in env, scanned lab14/ and lab15/ objects"
+        }
+      ],
+      "facts": {},
+      "skipped": [],
+      "id": "14",
+      "title": "LLM agent with a stub fallback",
+      "status": "passed",
+      "seconds": 0.05,
+      "aistor": "Any AIStor store: the model is swappable, the storage contract is not."
+    },
+    {
+      "lab": "Lab 15 MCP tools",
+      "passed": 14,
+      "total": 14,
+      "checks": [
+        {
+          "name": "initialize handshake answers",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "tools/list exposes 3 tools with schemas",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "search_memory finds the note by keyword",
+          "ok": true,
+          "detail": "{\"hits\": [\"lab15/memory/investigator/lifetime/retry-pattern.md\"]}"
+        },
+        {
+          "name": "read_evidence resolves the pointer",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "path escape refused inside the tool, next step named",
+          "ok": true,
+          "detail": "key outside allowed prefixes. Next step: use a key from search_memory under lab15/memory/investigator/lifetime/"
+        },
+        {
+          "name": "write_finding persists under findings prefix",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "unknown tool refused with next step",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "notifications get no reply",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "initialize echoes a supported client version and offers the newest otherwise",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "read_evidence returns the exact version it read",
+          "ok": true,
+          "detail": "f4a09093-f52"
+        },
+        {
+          "name": "a finding citing a version read this session is accepted",
+          "ok": true,
+          "detail": "{\"key\": \"lab15/findings/CASE-1042.json\", \"version\": \"7bfa5cf"
+        },
+        {
+          "name": "a finding citing a version never read is refused, next step named",
+          "ok": true,
+          "detail": "citation refused: that key and version were not read in this session. "
+        },
+        {
+          "name": "a subprocess server answers initialize, tools/list and tools/call over stdio",
+          "ok": true,
+          "detail": "3 replies"
+        },
+        {
+          "name": "the official MCP Python SDK client lists and calls the tools",
+          "ok": true,
+          "detail": "negotiated 2025-11-25"
+        }
+      ],
+      "facts": {},
+      "skipped": [],
+      "id": "15",
+      "title": "MCP tools server over MinIO",
+      "status": "passed",
+      "seconds": 1.8,
+      "aistor": "AIStor ships an MCP server for its own APIs. Here: a minimal MCP server whose tools are backed by the bucket, with the Lab 09-10 guardrails inside the tools."
+    },
+    {
+      "lab": "Lab 16 event-driven agents",
+      "passed": 7,
+      "total": 7,
+      "checks": [
+        {
+          "name": "the stream is confirmed live before any evidence is written (a probe event came back)",
+          "ok": true,
+          "detail": "2 probe write(s)"
+        },
+        {
+          "name": "one event per evidence upload; the .tmp scratch file is filtered out",
+          "ok": true,
+          "detail": "3 create events"
+        },
+        {
+          "name": "every event names the exact version it is about",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the agent reads the version the event named, not the later overwrite",
+          "ok": true,
+          "detail": "two captures, 10:00 and 10:01"
+        },
+        {
+          "name": "a duplicate delivery of the same event is a no-op",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the overwrite arrives as a new event with a new version, so it is new work",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "a delete arrives as a delete-marker event the agent can act on",
+          "ok": true,
+          "detail": "s3:ObjectRemoved:DeleteMarkerCreated"
+        }
+      ],
+      "facts": {
+        "first_event_latency_ms": 10,
+        "events_received": 5
+      },
+      "skipped": [],
+      "id": "16",
+      "title": "Event-driven agents: bucket notifications",
+      "status": "passed",
+      "seconds": 0.47,
+      "aistor": "AIStor and MinIO bucket notifications (webhook, Kafka, NATS, AMQP, Postgres targets with a queue directory). Here: MinIO's ListenBucketNotification stream through minio-py."
+    },
+    {
+      "lab": "Lab 17 immutable audit trail",
+      "passed": 11,
+      "total": 11,
+      "checks": [
+        {
+          "name": "the audit bucket has Object Lock with a default GOVERNANCE retention",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "each record is locked automatically by the bucket's default retention",
+          "ok": true,
+          "detail": "retain until 2027-01-01 17:38:31.122000+00:00"
+        },
+        {
+          "name": "the hash chain verifies over all records",
+          "ok": true,
+          "detail": "4 records"
+        },
+        {
+          "name": "deleting a locked record version is refused by the server",
+          "ok": true,
+          "detail": "InvalidRequest: Object is WORM protected and cannot be overwritten"
+        },
+        {
+          "name": "a forged overwrite breaks the chain when you read latest versions",
+          "ok": true,
+          "detail": "chain breaks at audit/CASE-1042/0004.json, the record after the forgery"
+        },
+        {
+          "name": "verifying by the manifest's pinned versions still proves the true history",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the original record version is still there and still says what the agent decided",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the refund record carries a legal hold",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "a record can be written in COMPLIANCE mode with its own retention date",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "COMPLIANCE retention can't be shortened, even with the governance bypass",
+          "ok": true,
+          "detail": "InvalidRequest: Object is WORM protected and cannot be overwritten"
+        },
+        {
+          "name": "a privileged governance bypass deletes; compliance still refuses",
+          "ok": true,
+          "detail": "compliance delete: InvalidRequest: Object is WORM protected and cannot be overwritten"
+        }
+      ],
+      "facts": {
+        "audit_bucket": "agent-labs-1798738693-audit"
+      },
+      "skipped": [],
+      "id": "17",
+      "title": "Immutable audit trail: Object Lock",
+      "status": "passed",
+      "seconds": 0.09,
+      "aistor": "AIStor and MinIO Object Lock (governance and compliance retention, legal hold), the same WORM controls used for SEC 17a-4 style records. Here: standard S3 Object Lock calls."
+    },
+    {
+      "lab": "Lab 18 multi-agent coordination",
+      "passed": 6,
+      "total": 6,
+      "checks": [
+        {
+          "name": "check-then-write: both racers are told OK, yet one update is lost",
+          "ok": true,
+          "detail": "both ok=True; lost ['CASE-2000']"
+        },
+        {
+          "name": "with If-Match, the second writer on a stale ETag gets 412 instead of overwriting",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the loser re-reads and retries, and both findings survive",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "8 concurrent agents each add a finding: none is lost",
+          "ok": true,
+          "detail": "8/8 rows, 5 retries"
+        },
+        {
+          "name": "five workers race for CASE-1042: exactly one claims it",
+          "ok": true,
+          "detail": "owner agent-0"
+        },
+        {
+          "name": "an expired lease is taken over by exactly one of two contenders",
+          "ok": true,
+          "detail": "rescuer-0"
+        }
+      ],
+      "facts": {
+        "cas_retries_under_8_writers": 5
+      },
+      "skipped": [],
+      "id": "18",
+      "title": "Multi-agent coordination: conditional writes",
+      "status": "passed",
+      "seconds": 0.34,
+      "aistor": "AIStor and MinIO conditional writes (If-Match, If-None-Match on PUT); AIStor Tables uses the same atomic commit idea for Iceberg. Here: plain S3 conditional PUTs."
+    },
+    {
+      "lab": "Lab 19 least privilege via STS",
+      "passed": 8,
+      "total": 8,
+      "checks": [
+        {
+          "name": "the Python model gives the reviewer read-only lifetime/ and both agents read-only shared/",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "each agent gets its own temporary keys with a session token",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the keys expire within 15 minutes",
+          "ok": true,
+          "detail": "899 s left"
+        },
+        {
+          "name": "MinIO's decision matches the Python model on all 12 cells",
+          "ok": true,
+          "detail": "9 allowed, 3 refused"
+        },
+        {
+          "name": "overwriting lifetime memory is refused by the server",
+          "ok": true,
+          "detail": "AccessDenied"
+        },
+        {
+          "name": "copying evidence to a public prefix is refused",
+          "ok": true,
+          "detail": "AccessDenied"
+        },
+        {
+          "name": "erasing a specific version, even in its own workspace, is refused",
+          "ok": true,
+          "detail": "AccessDenied"
+        },
+        {
+          "name": "listing the bucket is refused: no policy grants s3:ListBucket",
+          "ok": true,
+          "detail": "AccessDenied"
+        }
+      ],
+      "facts": {
+        "server_refusals": 7
+      },
+      "skipped": [],
+      "id": "19",
+      "title": "Least privilege enforced by the server (STS)",
+      "status": "passed",
+      "seconds": 0.1,
+      "aistor": "AIStor and MinIO IAM policies and STS (AssumeRole, OpenID, LDAP) issuing short-lived, per-agent credentials. Here: STS AssumeRole with the Lab 06 policies as session policies."
+    },
+    {
+      "lab": "Lab 20 RAG knowledge base",
+      "passed": 9,
+      "total": 9,
+      "checks": [
+        {
+          "name": "the index is one Parquet object in MinIO with every chunk",
+          "ok": true,
+          "detail": "12 chunks from 6 documents"
+        },
+        {
+          "name": "hit@1 on the labeled questions",
+          "ok": true,
+          "detail": "5/5"
+        },
+        {
+          "name": "each citation resolves to the exact document version that holds the chunk",
+          "ok": true,
+          "detail": "refund-policy.md@2d7665fc"
+        },
+        {
+          "name": "the investigator retrieves the restricted KYC chunk",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the reviewer never receives a restricted chunk, at any rank",
+          "ok": true,
+          "detail": "10 chunks visible to the reviewer"
+        },
+        {
+          "name": "the version check flags exactly the edited document",
+          "ok": true,
+          "detail": "['lab20/kb/refund-policy.md']"
+        },
+        {
+          "name": "only that one document was re-embedded",
+          "ok": true,
+          "detail": "2 chunks re-embedded, 10 kept"
+        },
+        {
+          "name": "the answer now cites the new version and says 10 business days",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "replaying the earlier index version shows what retrieval said before the edit",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "facts": {
+        "hit_at_1": "5/5",
+        "index_versions": 2
+      },
+      "skipped": [
+        {
+          "name": "DuckDB counts chunks by classification from s3://",
+          "reason": "DuckDB httpfs unavailable here (IOException); it needs extensions.duckdb.org"
+        }
+      ],
+      "id": "20",
+      "title": "RAG knowledge base with versioned citations",
+      "status": "passed",
+      "seconds": 3.85,
+      "aistor": "AIStor as the store behind RAG: source documents, Parquet or Lance indexes and model files in one namespace, read by any engine. Here: boto3, pyarrow and optional DuckDB."
+    },
+    {
+      "lab": "Lab 21 model registry",
+      "passed": 8,
+      "total": 8,
+      "checks": [
+        {
+          "name": "the model was uploaded in parts with a server-side SHA-256 checksum",
+          "ok": true,
+          "detail": "3 parts, checksum GV60FlFOPRkXAl1c5RTNye4rukjD4iW9oN8YaW12fM0=-3"
+        },
+        {
+          "name": "the model card pins the artifact version, its digest and the dataset version",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "v1 becomes prod through a create-only alias",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "v2 is promoted with If-Match; a stale promoter is refused instead of undoing it",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "a loader that reads the latest bytes refuses them: the digest doesn't match the card",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "loading the card's pinned version still works and matches the digest",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the parallel ranged download reassembles byte-for-byte",
+          "ok": true,
+          "detail": "3 ranges"
+        },
+        {
+          "name": "prod rolls back to v1 in one compare-and-swap",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "facts": {
+        "single_get_MBps": 760.1,
+        "parallel_4_ranges_MBps": 854.1
+      },
+      "skipped": [],
+      "id": "21",
+      "title": "Model registry: checksums, lineage, aliases",
+      "status": "passed",
+      "seconds": 0.44,
+      "aistor": "AIStor AIHub (a Hugging Face-compatible model and dataset store inside AIStor) and S3 additional checksums. Here: plain S3 multipart, SHA-256 checksums, model cards and aliases."
+    }
+  ]
+}

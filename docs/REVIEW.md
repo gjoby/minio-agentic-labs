@@ -2,7 +2,7 @@
 
 A candid review of the repository as it stood on `main` at `fb8283f`
 (17 labs, 105 checks), read with a MinIO field-architect hiring panel in
-mind, and what the `v3-extensive` branch changes.
+mind, and what v3 and v3.1 changed.
 
 Everything below was checked by running the code: `main` and v3 were both
 run against a real MinIO server (`pgsty/minio:RELEASE.2026-08-04T00-00-00Z`)
@@ -40,7 +40,7 @@ and against moto.
 
 ## How it reads to a MinIO panel now
 
-- **Opening line:** "24 labs, 255 checks on a real MinIO server, each mapped
+- **Opening line:** "24 labs, 257 checks on a real MinIO server in CI, each mapped
   to a customer use case and the AIStor feature it stands in for."
 - **Best demos:** Lab 17 (WORM audit trail for an agent that moves money),
   Lab 18 (a race I found in my own code and fixed with conditional writes),

@@ -1,5 +1,38 @@
 # Changelog
 
+## v3.2 (Dec 31, 2026)
+
+The v3.1 fixes, applied to the public repo, plus a non-root server guide.
+
+- Brings in v3.1: `tools/cleanup_buckets.py` with its tests, and Lab 16's
+  probe-based readiness check (see v3.1 below).
+- `HETZNER-GITHUB.md` is rewritten for an ordinary user in the `docker` group
+  (`YOUR-USER@YOUR-SERVER`, repo in the home folder) instead of `root@` and
+  `/opt`, and no longer names a `v3-extensive` branch.
+- `scripts/setup-hetzner.sh` no longer runs `apt-get` itself: it checks Docker
+  access and tells you the one `sudo` command if `python3-venv` is missing.
+- The guide's server section (`tools/build_guide.py`, `index.html`) matches.
+- Verified Dec 31 as a non-root user: 256 checks on MinIO plus the DuckDB
+  skip, 54 tests on MinIO and on moto.
+
+## v3.1 (Dec 26, 2026)
+
+Fixes from the second review. 257 checks across 24 labs on MinIO in CI
+(256 plus one DuckDB skip where its extension can't download), 54 tests.
+
+- **Hetzner steps** pointed at branch `v3-extensive`, which was never on
+  GitHub; they now use `main` and say how to try a fix branch.
+- **`tools/cleanup_buckets.py`**: removes old `agent-labs-*` buckets, keeps
+  the newest runs, dry run by default, respects Object Lock (COMPLIANCE is
+  kept until its date; GOVERNANCE and legal holds only with
+  `--bypass-governance`). Three tests cover the name pattern, the keep rule
+  and emptying a versioned bucket.
+- **Lab 16** no longer sleeps 1.5 s before writing: it writes probe objects
+  until one comes back as an event, so a slow server can't make it miss the
+  real events. One new check.
+- **Counts** in the README, Hetzner steps and guide now match CI (v3 said
+  255 with 1 skip; CI showed 256 with none).
+
 ## v3 (Dec 25, 2026)
 
 **255 checks across 24 labs on a real MinIO server, 51 tests**, up from 105

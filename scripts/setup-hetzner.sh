@@ -2,12 +2,14 @@
 # One-command setup and run on the Hetzner server (or any Linux host with Docker).
 #   bash scripts/setup-hetzner.sh          # start MinIO, build the venv, run every lab
 #   bash scripts/setup-hetzner.sh --test   # also run the pytest suite against MinIO
-# Safe to re-run. MinIO stays on 127.0.0.1 only. Nothing is installed system-wide
-# except python3-venv if it is missing (asks apt, needs root).
+# Safe to re-run. MinIO stays on 127.0.0.1 only. Run it as your own user (in the
+# docker group), not as root. Nothing is installed system-wide; if python3-venv is
+# missing it stops and tells you the one sudo command to run.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 command -v docker >/dev/null || { echo "Docker is not installed. Install Docker Engine and the compose plugin first."; exit 1; }
+docker info >/dev/null 2>&1 || { echo "Can't reach Docker. Add your user to the docker group: sudo usermod -aG docker \"\$USER\", then log out and back in."; exit 1; }
 docker compose version >/dev/null || { echo "The docker compose plugin is missing."; exit 1; }
 
 if [ ! -f .env ]; then
@@ -27,8 +29,8 @@ done
 curl -sf http://127.0.0.1:9000/minio/health/live >/dev/null || { echo; echo "MinIO did not come up: docker compose logs minio"; exit 1; }
 
 if ! python3 -c 'import venv, ensurepip' 2>/dev/null; then
-  echo "python3-venv is missing; installing it with apt."
-  apt-get update -qq && apt-get install -y -qq python3-venv
+  echo "python3-venv is missing. Install it once with: sudo apt-get install -y python3-venv"
+  exit 1
 fi
 [ -d .venv ] || python3 -m venv .venv
 .venv/bin/pip install -q --upgrade pip

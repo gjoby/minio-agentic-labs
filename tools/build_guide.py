@@ -87,7 +87,7 @@ for m in mods:
     out.append(f"<li><a href='#{m.META['slug']}'>Lab {E(m.META['id'])} - {E(m.META['title'])}</a> "
                f"<span>{E(m.META['video'])}{' · optional' if m.META.get('optional') else ''}</span></li>")
 out.append("<li><a href='#map'>Lab to course to AIStor map</a></li><li><a href='#usecases'>Use-case review</a></li><li><a href='#policies'>Agent identities on real MinIO</a></li>"
-           "<li><a href='#hetzner-github'>Hetzner + GitHub</a></li><li><a href='#interview'>Interview lines</a></li></ol></nav></section>")
+           "<li><a href='#hetzner-github'>Running it on a server</a></li><li><a href='#interview'>Interview lines</a></li></ol></nav></section>")
 
 for m in mods:
     M = m.META
@@ -150,18 +150,17 @@ policy generated from the lab's mode table.</p>
 <li>Try a PUT to <code>lab06/memory/investigator/lifetime/</code> with the reviewer's keys: MinIO answers AccessDenied.</li></ol>
 <h3>Honest scope</h3><p>Nothing is applied for you. <code>mc</code> needs an alias for your MinIO set up with the root credentials from <code>.env</code>.</p></section>""")
 
-out.append("""<section id='hetzner-github'><h2>Hetzner + GitHub, step by step</h2>
+out.append("""<section id='hetzner-github'><h2>Running it on a server, step by step</h2>
 <p class='mod'>Full copy-paste version in <code>HETZNER-GITHUB.md</code>; one-command setup in <code>scripts/setup-hetzner.sh</code></p>
-<h3>Concept</h3><p>Your Mac has no Docker, so MinIO runs on Hetzner <code>YOUR-SERVER</code>, loopback-only. Code goes to a
-private GitHub repo; the MinIO password stays in a server-only <code>.env</code> that git ignores.</p>
+<h3>Concept</h3><p>MinIO runs on a Linux server, <code>YOUR-SERVER</code>, loopback-only, and you log in as an ordinary user.
+Code lives in GitHub; the MinIO password stays in a server-only <code>.env</code> that git ignores.</p>
 <h3>Step by step</h3><ol>
-<li>Mac: <code>scp minio-agentic-labs.zip root@YOUR-SERVER:/opt/</code>, then <code>ssh root@YOUR-SERVER</code>.</li>
-<li>Server: unpack into <code>/opt/minio-agentic-labs</code> with <code>python3 -m zipfile -e</code>; <code>cp .env.example .env</code>, set the password, <code>chmod 600 .env</code>.</li>
-<li>Server: <code>docker compose up -d</code>, then <code>curl -s http://127.0.0.1:9000/minio/health/live</code>.</li>
+<li>Server, as your own user in the <code>docker</code> group (not root): <code>ssh YOUR-USER@YOUR-SERVER</code>, then <code>git clone https://github.com/gjoby/minio-agentic-labs.git</code>.</li>
+<li>Server: <code>cd minio-agentic-labs</code>; the setup script writes <code>.env</code> with a random password if there isn't one, or copy your own and <code>chmod 600 .env</code>.</li>
 <li>Server: <code>bash scripts/setup-hetzner.sh</code> starts MinIO, builds the venv and runs every lab; or do it by hand with <code>pip install -r requirements-extras.txt</code> and <code>python3 run_all.py --json</code>.</li>
-<li>Server: <code>LABS_LIVE=1 python3 -m pytest tests -q</code> for the live test run.</li>
-<li>Optional console through an SSH tunnel from the Mac. Never open 9000 or 9001 publicly.</li>
-<li>GitHub: work on a branch, open a pull request, and let CI run the suite on a real MinIO container before you merge.</li></ol>
+<li>Server: <code>bash scripts/setup-hetzner.sh --test</code> adds the live pytest run; <code>tools/cleanup_buckets.py</code> removes old runs.</li>
+<li>Optional console: <code>ssh -L 9001:127.0.0.1:9001 YOUR-USER@YOUR-SERVER</code> from your laptop. Never open 9000 or 9001 publicly.</li>
+<li>GitHub: every push runs the suite on a real MinIO container in CI.</li></ol>
 <h3>Honest scope</h3><p>Instructions only: nothing here was run on your server for you.</p></section>""")
 
 out.append("<section id='interview'><h2>Interview lines, one per lab</h2><table><tr><th>Lab</th><th>Say it</th></tr>")
